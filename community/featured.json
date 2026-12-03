@@ -3,6 +3,24 @@
   "intervalSeconds": 8,
   "slides": [
     {
+      "id": "scenarios",
+      "tag": "New in 0.6.0 · Beta",
+      "title": "Scenarios: play cricket's famous moments",
+      "text": "A new beta feature: start from the ball where it all turned, with Rinku's five sixes, Stokes at Headingley, Bumrah's super over and more. Needs Extra Cover 0.6.0.",
+      "image": "scenarios-wide.png",
+      "buttons": [
+        {
+          "label": "Get Famous Moments",
+          "action": "install"
+        },
+        {
+          "label": "Details",
+          "action": "details"
+        }
+      ],
+      "mod": 750235
+    },
+    {
       "id": "extravibrations",
       "tag": "New",
       "title": "Extra Vibrations: Feel every ball.",
@@ -37,24 +55,6 @@
         }
       ],
       "mod": 736326
-    },
-    {
-      "id": "extracard",
-      "tag": "New",
-      "title": "ExtraCard: TV-style player cards",
-      "text": "Restyles the cards shown when a batter walks in or out, reaches a milestone, or a bowler comes on, plus the coin toss and pitch report. Your scoreboard stays as it is.",
-      "image": "extracard-wide-v2.webp",
-      "buttons": [
-        {
-          "label": "Get ExtraCard",
-          "action": "install"
-        },
-        {
-          "label": "Details",
-          "action": "details"
-        }
-      ],
-      "mod": 736325
     },
     {
       "id": "discord",

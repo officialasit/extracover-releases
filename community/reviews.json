@@ -91,6 +91,12 @@
       "status": "verified",
       "reviewedAt": "2026-11-13",
       "reviewedVersion": "1.0.0"
+    },
+    {
+      "modId": 750235,
+      "status": "verified",
+      "reviewedAt": "2026-12-03",
+      "reviewedVersion": "1.0.0"
     }
   ],
   "reuploads": [
