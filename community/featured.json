@@ -6,8 +6,8 @@
       "id": "scenarios",
       "tag": "New in 0.6.0 · Beta",
       "title": "Scenarios: play cricket's famous moments",
-      "text": "A new beta feature: start from the ball where it all turned, with Rinku's five sixes, Stokes at Headingley, Bumrah's super over and more. Needs Extra Cover 0.6.0.",
-      "image": "scenarios-wide.png",
+      "text": "A new beta feature: play from the ball where it all turned. Rinku's five sixes, Bumrah's super over and more.",
+      "image": "scenarios-tiles.png",
       "buttons": [
         {
           "label": "Get Famous Moments",
