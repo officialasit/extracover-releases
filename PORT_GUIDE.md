@@ -10,6 +10,15 @@ every feature in its own way from what you send: **your job is to make your
 mod easy to understand, test and reproduce**, not to fit any particular
 structure.
 
+### Is this guide for you?
+
+| Your mod is… | What to do |
+|---|---|
+| Game code (Lua) or UI (XAML) changes | **This guide.** |
+| Textures, sounds, a score HUD, a field radar, gameplay sliders or cameras | No porting needed: build it in **Pack Studio** and publish it as a pack. |
+| A DLL, ReShade add-on, memory patch or separate program | Out of scope: Extra Cover does not run outside programs. |
+| New models, new game file entries or other file-format work | Ask on Discord first. |
+
 Give this file to your AI assistant along with your mod and ask it to:
 
 1. create the **`extracover-handoff/` folder** described in section 4, at
@@ -17,25 +26,35 @@ Give this file to your AI assistant along with your mod and ask it to:
 2. fill in every document in it from your actual code (not from memory);
 3. work through the checklist in section 7 and fix what fails.
 
-When the folder is complete, share the repository link.
+When the folder is complete:
+
+1. Keep the repository **private** on GitHub.
+2. Add **`officialasit`** as a collaborator (Settings → Collaborators → Add
+   people). On a personal account GitHub gives collaborators write access;
+   nothing will be pushed to your repository.
+3. Post the repository name on the
+   [Extra Cover Discord](https://discord.gg/zfvrW5uDj9). No GitHub account?
+   Ask there for another way to send it.
 
 > **Before you start:** not every mod is brought in. Submissions are reviewed
 > in batches, with no fixed timeline. If you're unsure whether your idea fits,
-> describe it on the Extra Cover Discord first. A short message saves a lot of rework on both
+> describe it on Discord first. A short message saves a lot of rework on both
 > sides.
 
 ---
 
 ## 1. What happens to your mod
 
-1. You share a repository (GitHub or similar) with your source, notes and
-   test evidence.
+1. You share a private GitHub repository with your source, notes and test
+   evidence, with `officialasit` added as a collaborator.
 2. The maintainer reads it, runs it, and records what it does in a match.
 3. The feature is rewritten to Extra Cover's own standards and checked
    against your mod's recorded behaviour, so it behaves the same.
-4. It ships inside Extra Cover, credited to you.
+4. It ships inside Extra Cover, credited to you in the app and in the release
+   notes.
 
-Your repository is read only. Nothing is pushed back to it.
+Nothing is pushed back to your repository. If your mod is declined, any local
+copy is deleted.
 
 Not every submission makes it to step 4. A mod may be declined, brought in
 only in part, or held for a later release, for example if it overlaps with
@@ -52,21 +71,31 @@ changed and why*. The rules below are about making that clear.
 ## 2. Ground rules
 
 ### Permission and credit
-- State plainly that you agree to your mod being included in Extra Cover,
-  rewritten and released as part of it (a line in your README is enough).
+- Copy the permission line from the README template in section 4. In short:
+  you let Extra Cover use, change and release your mod's code and assets as
+  part of Extra Cover, now and in later versions, and you can't take that
+  back once it has shipped.
+- **It is not exclusive.** Your mod stays yours: you can keep releasing it
+  yourself, on GameBanana or anywhere else.
 - **Contributions are credit only, with no payment.** Once a feature is in
   Extra Cover, it may be changed, merged with other features, or removed in
   later versions.
 - Say how you want to be credited: name, handle and an optional link.
 - Only send work that is yours, or that you have permission to share. Say
   where any art, fonts, sounds or text came from and under what licence.
+- If you are under 18, a parent or guardian must agree too.
 
 ### Code licence
 - Say where your **code** came from: written by you (with or without an AI
   assistant), or based on someone else's code.
 - If any part is based on another modder's work or an open-source project,
-  name it and its licence. Code under GPL or similar "share-alike" licences,
-  or code taken without its author's permission, **can't be brought in**.
+  name it and its licence. Someone else's code under GPL or similar
+  "share-alike" licences, or code taken without its author's permission,
+  **can't be brought in**.
+- If you wrote all of it yourself, it doesn't matter what licence you
+  published it under: you can still give the permission above.
+- *Using* tools (extractors, decompilers, installers) is fine whatever their
+  licence. *Copying their code* into your mod is what counts.
 - When in doubt, list it. An honest "I'm not sure" is fine; a surprise later
   isn't.
 
@@ -77,6 +106,7 @@ changed and why*. The rules below are about making that clear.
   fine.
 - Pirated content, or anything that gets around ownership, sign-in,
   anti-cheat or online checks.
+- Anything that gives an advantage in online or ranked play.
 - Real broadcaster, league or sponsor branding (TV channel names, logos,
   competition trademarks). Use neutral names.
 - Secrets, tokens, personal data, or your own file paths
@@ -99,10 +129,27 @@ changed and why*. The rules below are about making that clear.
 These rules come from mods that crashed or broke players' games. Code that
 follows them is much quicker to bring in.
 
-### Safety
+### Security
+Your code runs inside every player's game, so it may only do what the game's
+own scripts do.
+- **Never use** LuaJIT's `ffi`, `require` of native (DLL) modules, the
+  `debug` library, `os.execute`, `io.popen`, or `load` / `loadstring` /
+  `dofile` on anything but your own source.
+- **No network, no outside programs**, nothing downloaded or opened.
+- **Write only to the temp folder**, only files your mod owns, with a fixed
+  name. Never build a path from data or from the game.
+- **Treat every file you read as untrusted**, even your own: check types and
+  ranges, cap its size, and fall back to defaults when it is missing or
+  damaged. A broken file must turn a feature off, never crash the game.
+- **XAML:** no external URLs or resources from outside the game.
+
+### Stability
 - **Wrap every hook in error protection** (`pcall` in Lua). One bad frame
   must never take the match down. After repeated errors, switch the feature
   off for the rest of the match instead of retrying for ever.
+- **Fail safe when the game changes.** If a function or field you hook is
+  missing (after a game update), switch that feature off quietly; don't
+  error.
 - **Do nothing heavy when the file loads.** No file or OS access (`io`, `os`)
   at load time. If you need a file, open it lazily, inside `pcall`, the first
   time it is needed.
@@ -201,6 +248,7 @@ extracover-handoff/
 ├── DATA.md            every file your code reads, and what it holds
 ├── STATE.md           what is kept per match, and what is saved between sessions
 ├── UI.md              every UI (XAML) change, as diffs or described edits
+├── INSTALL.md         how to install it, and how to get back to stock
 ├── TESTING.md         how to see each feature, what was tested, results
 ├── KNOWN_ISSUES.md    bugs, limits, untested cases, crashes seen
 ├── ASSETS.md          code, art, fonts, sounds, text: source and licence
@@ -219,11 +267,14 @@ one-line reason, so we know it was considered rather than forgotten.
 <Two or three sentences: what the player gets.>
 
 Author / credit: <name, handle, link>
-Permission: I agree to this mod being included in Extra Cover, rewritten
-and released as part of it, for credit only and without payment. I
-understand it may be changed or removed in later versions.
+Permission: I give Extra Cover a non-exclusive, permanent, free permission
+to use, change and release this mod's code and assets as part of Extra
+Cover, including later versions, for credit only and without payment. I
+have the right to give this permission. I understand the feature may be
+changed or removed later, and that I can keep releasing my mod myself.
 Code licence: <written by me / based on <project or modder> under <licence>>
-Game build tested: <Steam build id, or the date of the last game update>
+Game build tested: <Steam build id: Steam → Cricket 26 → Properties →
+Updates, or `buildid` in steamapps/appmanifest_*.acf>
 Version: <x.y.z>
 
 ## Where things are
@@ -236,6 +287,9 @@ Version: <x.y.z>
 | # | Feature | Status |
 |---|---|---|
 | 1 | <name> | works / partial / untested / not shown |
+
+## Checklist
+<section 7, ticked>
 ```
 
 ### FEATURES.md
@@ -301,7 +355,25 @@ remove it from the code.
   what happens when it is missing or damaged.
 - **UI.md:** for each game UI file: the element (by `x:Name` or a unique
   attribute), what was added, removed or changed, and why. A diff against the
-  stock file is best. Do not paste whole game files.
+  stock file is best, with only a few lines of context. Do not paste whole
+  game files.
+
+### INSTALL.md
+
+- The exact install steps, and the tool used (with its version).
+- Which game archives or files change.
+- How to get back to stock (Steam's "Verify integrity of game files" counts).
+
+> **If you also use Extra Cover:** disable every Extra Cover pack before you
+> install a mod by hand. Installing over files Extra Cover has changed
+> leaves its records out of step with the game.
+
+### ASSETS.md
+
+```markdown
+| File | What it is | Source (made by me / URL) | Licence |
+|---|---|---|---|
+```
 
 ### TESTING.md and KNOWN_ISSUES.md
 
@@ -315,9 +387,12 @@ the result of each, plus anything that failed or was not tried.
 - **Screenshots or short clips** of every feature in a real match, in
   `media/`, named after the feature (`03-<feature>-<state>.png`).
   Include the states that matter: batting and bowling, start and end of an
-  over, each format (T20, ODI, Test) if it differs.
+  over, each format (T20, ODI, Test) if it differs. Crop out your Steam and
+  Discord names.
 - **Steps to see each feature** ("start a T20, bowl the first over, look at
   the top of the screen").
+- **Different setups:** controller and keyboard; for UI changes, at least
+  one other resolution or aspect ratio.
 - **Stability:** play a second match in the same session, and load a saved
   match. Both have exposed crashes that a single fresh match never shows.
 - **A log from a match, if your mod writes one** (personal paths removed).
@@ -347,6 +422,8 @@ Avoiding them is the quickest way to get your feature in.
 | No list of the game files touched | Every hook point has to be found by reading code | HOOKS.md |
 | Only compiled files are shared | There is nothing readable to review or check | Ship readable source and the build steps |
 | Code based on someone else's work, with no licence stated | It can't be brought in until its origin is clear, and GPL or unpermitted code can't be brought in at all | State the code's origin and licence in README.md and ASSETS.md |
+| Code uses `ffi`, `os.execute`, `loadstring` on data or similar | It can't ship in a player's game | Only what the game's own scripts do (section 3) |
+| A missing or damaged data file crashes the game | One bad file breaks every match | Validate everything read; fall back to defaults |
 
 What helps most: readable source that matches any compiled files exactly,
 complete notes, and being around to answer questions.
@@ -371,13 +448,14 @@ If you are an AI assistant preparing this hand-over:
 Copy this into `extracover-handoff/README.md` and tick it off.
 
 **Permission and content**
-- [ ] I agree to this mod being included in Extra Cover and rewritten as part
-      of it, for credit only, and that it may be changed or removed later.
+- [ ] Permission line from the README template included (and a parent or
+      guardian agrees, if I am under 18).
 - [ ] Credit line given (name / handle / link).
-- [ ] Code origin and licence stated; no GPL or unpermitted code.
+- [ ] Code origin and licence stated; no one else's GPL or unpermitted code.
 - [ ] All assets are mine or properly licensed; ASSETS.md lists them.
 - [ ] No game files as they came from the game, and no bulk decompiled game code.
 - [ ] No real broadcaster, league or sponsor branding.
+- [ ] No advantage in online or ranked play.
 - [ ] No secrets, personal data, personal paths or session logs.
 - [ ] Nothing touches the network or runs other programs.
 
@@ -398,8 +476,16 @@ Copy this into `extracover-handoff/README.md` and tick it off.
 - [ ] My own unique prefix on everything I add.
 - [ ] Tunable values in one table.
 
-**Code safety**
+**Security**
+- [ ] No `ffi`, native `require`, `debug`, `os.execute`, `io.popen`, or
+      `load`/`loadstring`/`dofile` on data.
+- [ ] Writes only to the temp folder, to fixed file names.
+- [ ] Every file read is validated and capped; missing or damaged files fall
+      back to defaults.
+
+**Stability**
 - [ ] Every hook is wrapped in `pcall`; repeated errors switch the feature off.
+- [ ] A missing hook point (after a game update) turns the feature off quietly.
 - [ ] No `io`/`os` or other heavy work at load time.
 - [ ] Match state is per match; nothing holds game objects between matches.
 - [ ] No new globals.
@@ -408,6 +494,7 @@ Copy this into `extracover-handoff/README.md` and tick it off.
 - [ ] Online / co-op behaviour decided and written down.
 
 **Hand-over folder**
+- [ ] Repository is private, with `officialasit` added as a collaborator.
 - [ ] `extracover-handoff/` exists with every file listed in section 4.
 - [ ] README.md: summary, permission, credit, game build, version, locations.
 - [ ] FEATURES.md: every feature with its status from a real match and its spec.
@@ -415,6 +502,7 @@ Copy this into `extracover-handoff/README.md` and tick it off.
 - [ ] VALUES.md: every value shown, its type, where it is set and shown.
 - [ ] DATA.md and STATE.md filled in (or "None" with a reason).
 - [ ] UI.md: every UI change as a diff or a described edit.
+- [ ] INSTALL.md: install steps, tool and version, and how to get back to stock.
 - [ ] Units written down, with how they are known.
 - [ ] Simulated values marked as simulated.
 - [ ] Anything unknown marked "unknown", not guessed.
@@ -422,12 +510,11 @@ Copy this into `extracover-handoff/README.md` and tick it off.
 **Testing and evidence**
 - [ ] Screenshots or clips of every feature in `media/`.
 - [ ] Steps to see each feature.
-- [ ] Tested in each format the mod supports.
+- [ ] Tested in each format the mod supports, with controller and keyboard.
 - [ ] Tested a second match in the same session, and a loaded save.
 - [ ] Known limits and bugs listed.
 - [ ] Sign-in (Credits) checked after install.
 
 ---
 
-Questions about whether something fits? Ask on the Extra Cover Discord before building it.
-A short description of the idea saves a lot of rework on both sides.
+Questions? Ask on the [Extra Cover Discord](https://discord.gg/zfvrW5uDj9).
