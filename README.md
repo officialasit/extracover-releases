@@ -39,6 +39,8 @@ Extra Cover updates itself and asks before installing a new version.
 3. Repaint the pictures in any editor (Photoshop, GIMP, Paint.NET, Krita, Photopea) and save them in place, same name and size. Replace sounds with a WAV, MP3, OGG or FLAC.
 4. **Build**, **Test in game**, then **Publish**: Pack Studio walks you through uploading to [GameBanana](https://gamebanana.com/mods/cats/49896).
 
+Writing a code or UI mod? See **[modding/](modding/)**: how to get it into Extra Cover, and Extra Cover's design style.
+
 ## FAQ
 
 <details>
