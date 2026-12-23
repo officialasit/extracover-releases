@@ -3,6 +3,63 @@
   "intervalSeconds": 8,
   "slides": [
     {
+      "id": "sdk",
+      "tag": "New · Open beta",
+      "title": "Build your own Cricket 26 mods",
+      "text": "The Extra Cover SDK: write a few lines, test them without starting the game, then share your mod.",
+      "image": "sdk-wide.webp",
+      "buttons": [
+        {
+          "label": "Download the SDK",
+          "action": "link",
+          "url": "https://github.com/officialasit/extracover-sdk/releases"
+        },
+        {
+          "label": "Read the blog",
+          "action": "link",
+          "url": "https://officialasit.github.io/extracover-pub/blog/introducing-the-extra-cover-sdk/"
+        }
+      ]
+    },
+    {
+      "id": "extra-celebrations",
+      "tag": "New",
+      "title": "Extra Celebrations",
+      "text": "46 celebrations after a boundary, a milestone or a wicket. Press a button or open the wheel. Ported from Big Bash Boom.",
+      "image": "extra-celebrations-wide.webp",
+      "logo": "extra-celebrations-logo.webp",
+      "mod": 762023,
+      "buttons": [
+        {
+          "label": "Get Extra Celebrations",
+          "action": "install"
+        },
+        {
+          "label": "Details",
+          "action": "details"
+        }
+      ]
+    },
+    {
+      "id": "extra-flames",
+      "tag": "New",
+      "title": "Extra Flames",
+      "text": "Bigger flame jets, with their own sound, after a four, a six or a wicket. At grounds with flame machines. Extra Cover's own flame design; part of the fire picture and the burst sounds come from Big Bash Boom.",
+      "image": "extra-flames-wide.webp",
+      "logo": "extra-flames-logo.webp",
+      "mod": 762025,
+      "buttons": [
+        {
+          "label": "Get Extra Flames",
+          "action": "install"
+        },
+        {
+          "label": "Details",
+          "action": "details"
+        }
+      ]
+    },
+    {
       "id": "scenarios",
       "tag": "New in 0.6.0 · Beta",
       "title": "Scenarios: play cricket's famous moments",
@@ -21,42 +78,6 @@
       "mod": 750235
     },
     {
-      "id": "extravibrations",
-      "tag": "New",
-      "title": "Extra Vibrations: Feel every ball.",
-      "text": "Needs Extra Cover 0.5.1.",
-      "image": "extravibrations-wide.jpg",
-      "buttons": [
-        {
-          "label": "Get Extra Vibrations",
-          "action": "install"
-        },
-        {
-          "label": "Details",
-          "action": "details"
-        }
-      ],
-      "mod": 740023
-    },
-    {
-      "id": "extrawipe",
-      "tag": "New",
-      "title": "ExtraWipe: TV-style replay transitions",
-      "text": "Every replay now opens and closes with a smooth broadcast wipe, like on TV. Works in every competition and with any scoreboard mod.",
-      "image": "extrawipe-wide.webp",
-      "buttons": [
-        {
-          "label": "Get ExtraWipe",
-          "action": "install"
-        },
-        {
-          "label": "Details",
-          "action": "details"
-        }
-      ],
-      "mod": 736326
-    },
-    {
       "id": "discord",
       "tag": "Community",
       "title": "Try new mods before they're public",
@@ -68,12 +89,6 @@
           "action": "discord"
         }
       ]
-    },
-    {
-      "id": "top",
-      "type": "top",
-      "count": 3,
-      "image": "top-wide.jpg"
     }
   ]
 }
