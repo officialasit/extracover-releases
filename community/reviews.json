@@ -97,6 +97,18 @@
       "status": "verified",
       "reviewedAt": "2026-12-03",
       "reviewedVersion": "1.0.0"
+    },
+    {
+      "modId": 762023,
+      "status": "verified",
+      "reviewedAt": "2026-12-23",
+      "reviewedVersion": "1.0.0"
+    },
+    {
+      "modId": 762025,
+      "status": "verified",
+      "reviewedAt": "2026-12-23",
+      "reviewedVersion": "1.0.0"
     }
   ],
   "reuploads": [
