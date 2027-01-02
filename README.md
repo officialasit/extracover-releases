@@ -91,6 +91,10 @@ Something else? **[Open an issue](../../issues)** and say what you clicked and w
 
 Extra Cover is an **unofficial fan project**, not affiliated with or endorsed by Big Ant Studios, Cricket 26, or any league, team or sponsor. Trademarks belong to their owners. The apps are free but not open source; the mod engine inside them is GPL-3.0-or-later, and its source is attached to each release as `…engine-source….zip`.
 
+## Credits
+
+The mod engine was developed with reference to the source code of [Blobset Tools](https://github.com/Wouldubeinta/Blobset-Tools) by Wouldubeinta (GPL-3.0). The engine is licensed under GPL-3.0-or-later, and its source is attached to each release.
+
 <sub>
 <a href="../../releases/latest"><img alt="Extra Cover downloads" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fofficialasit%2Fextracover-releases%2Fbadges%2Fextra-cover.json"></a>
 <a href="../../releases/tag/packstudio-beta"><img alt="Pack Studio downloads" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fofficialasit%2Fextracover-releases%2Fbadges%2Fpack-studio.json"></a>
