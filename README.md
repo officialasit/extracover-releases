@@ -93,6 +93,8 @@ Extra Cover is an **unofficial fan project**, not affiliated with or endorsed by
 
 ## Credits
 
+Extra Cover and Pack Studio are made by [Asit Joshi](https://github.com/officialasit).
+
 The mod engine was developed with reference to the source code of [Blobset Tools](https://github.com/Wouldubeinta/Blobset-Tools) by Wouldubeinta (GPL-3.0). The engine is licensed under GPL-3.0-or-later, and its source is attached to each release.
 
 <sub>
